@@ -1,4 +1,4 @@
 <template>
-   <img src="/images/logo.png" alt="logo"
-   class="h-16 w-16 rounded-full cover-object" />
+   <img src="/images/sl.jpg" alt="logo"
+   class="h-20 w-20 rounded-full cover-object" />
 </template>

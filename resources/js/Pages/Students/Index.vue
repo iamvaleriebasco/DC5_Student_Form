@@ -1,7 +1,7 @@
 <script setup>
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue'
+import { Link, router, usePage } from '@inertiajs/vue3'
 import { computed, ref } from 'vue'
-import { usePage, Link, router } from '@inertiajs/vue3'
 
 
 const page = usePage()
@@ -42,9 +42,7 @@ const destroyStudent = (id) => {
       <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <div class="inline-flex items-center gap-2">
-            <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-sm">
-              🎓
-            </span>
+
             <h1 class="text-2xl font-semibold tracking-tight text-slate-900">Student Records</h1>
           </div>
           <p class="mt-2 text-sm text-slate-600">
@@ -148,7 +146,7 @@ const destroyStudent = (id) => {
                 <td class="px-6 py-4">
                   <div class="flex flex-wrap items-center gap-2">
                     <Link
-                      
+                      :href="route('students.edit', student.id)"
                       class="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50"
                     >
                       Edit
@@ -156,7 +154,7 @@ const destroyStudent = (id) => {
 
                     <button
                       type="button"
-                        
+                      @click="destroyStudent(student.id)"
                       class="inline-flex items-center justify-center rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs font-semibold text-red-700 shadow-sm transition hover:bg-red-100"
                     >
                       Delete
